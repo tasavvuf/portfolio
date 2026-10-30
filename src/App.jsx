@@ -24,7 +24,7 @@ import LogoLoop from './components/LogoLoop'
 import LineSidebar from './components/LineSidebar'
 import PillNav from './components/PillNav'
 import Preloader from './components/ui/preloader'
-import profilePhoto from './assets/ChatGPT Image Jul 29, 2026, 10_10_24 PM.png'
+import profilePhoto from './assets/Monochrome Classroom Lecture Portrait.png'
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -38,13 +38,13 @@ const navItems = [
 
 const experiences = [
   {
-    role: 'Full Stack Web Development Intern',
-    company: 'Divine Brains Technologies',
-    tag: 'Unpaid Internship',
+    role: 'Full Stack Developer',
+    company: 'Restrosoft Solutions Private Limited',
+    tag: '1 May 2026 – 30 Oct 2026',
     details: [
-      'Independently architected and deployed a Real-Time Collaborative Whiteboard using React, Node.js, Socket.IO, and HTML5 Canvas API.',
-      'Designed a custom stroke persistence pipeline using MongoDB to store structured vector drawing instructions instead of flat images, enabling seamless board reconstruction.',
-      'Engineered real-time room-based WebSocket synchronization, live cursor tracking, and custom canvas coordinate scaling.',
+      'Contributed to the full-stack engineering of eresto, an enterprise hospitality management and restaurant software platform, developing core features across frontend interfaces, backend architecture, and RESTful APIs.',
+      'Engineered and optimized backend services and API endpoints to handle core restaurant operations, order lifecycles, and data processing workflows.',
+      'Built responsive, high-performance user interfaces ensuring smooth operational workflows and an intuitive experience for restaurant management.',
     ],
   },
   {
@@ -80,6 +80,13 @@ const projects = [
     demo: 'https://hybridecom.vercel.app/',
     repo: 'https://github.com/tasavvuf/quickmart',
     featured: true,
+  },
+  {
+    name: 'Multi-Vendor Ordering',
+    tech: 'React 19, TypeScript, Express, PostgreSQL, Tailwind CSS, Vite',
+    summary: 'A multi-vendor ordering prototype featuring a React storefront, Express REST API, and PostgreSQL persistence with multi-vendor checkout grouping, server-side price lookup, and transactional order creation.',
+    demo: 'https://multi-vendor-ordering.vercel.app/',
+    repo: 'https://github.com/tasavvuf/multi-vendor-ordering',
   },
   {
     name: 'Real-Time Collaborative Whiteboard',
@@ -301,8 +308,8 @@ function App() {
             src={profilePhoto}
             alt="Stylized monochrome portrait of Tasavvuf Gori"
             className="profile-photo"
-            width="1254"
-            height="1254"
+            width="1089"
+            height="1445"
           />
         </section>
 
@@ -431,7 +438,7 @@ function App() {
           <SectionHeading>Resume</SectionHeading>
           <div className="resume-embed">
             <iframe
-              src="https://drive.google.com/file/d/1qN_GXMD301THAyOnTt1-_LfNkMqeM4UG/preview"
+              src="https://drive.google.com/file/d/1rC4yQ-7KUk4ufGP-ojptoCyclQ4JadHc/preview"
               title="Tasavvuf Gori Resume"
               className="resume-frame"
               loading="lazy"
@@ -439,7 +446,7 @@ function App() {
           </div>
           <p className="resume-download">
             <a
-              href="https://drive.google.com/uc?export=download&id=1qN_GXMD301THAyOnTt1-_LfNkMqeM4UG"
+              href="https://drive.google.com/uc?export=download&id=1rC4yQ-7KUk4ufGP-ojptoCyclQ4JadHc"
               target="_blank"
               rel="noopener noreferrer"
             >

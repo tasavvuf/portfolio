@@ -59,8 +59,10 @@ img {
 }
 
 .profile-photo {
-  width: 180px;
-  height: 180px;
+  width: 250px;
+  height: 250px;
+  max-width: 80vw;
+  max-height: 80vw;
   border-radius: 50%;
   object-fit: cover;
 }
