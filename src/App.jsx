@@ -22,7 +22,6 @@ import {
   siVite,
 } from 'simple-icons'
 import LogoLoop from './components/LogoLoop'
-import LineSidebar from './components/LineSidebar'
 import PillNav from './components/PillNav'
 import Preloader from './components/ui/preloader'
 import GradientASCII from './components/ui/GradientASCII'
@@ -294,23 +293,6 @@ function App() {
       )}
 
       {showPreloader && <Preloader onComplete={handlePreloaderComplete} />}
-
-      <LineSidebar
-        items={navItems.map((item) => item.label)}
-        activeIndex={activeSection}
-        /* Backup old palette: accentColor="rgb(54, 53, 55)" textColor="#a0a0a7" markerColor="#d4d4d8" */
-        accentColor="#060d24"
-        textColor="#182b5c"
-        markerColor="#1e3fd8"
-        markerLength={46}
-        markerGap={8}
-        maxShift={12}
-        itemGap={18}
-        fontSize={0.92}
-        showIndex={false}
-        className="section-sidebar"
-        onItemClick={(index) => scrollTo(navItems[index].id)}
-      />
 
       <PillNav
         logo="/favicon.svg"
