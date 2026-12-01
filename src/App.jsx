@@ -526,7 +526,7 @@ function App() {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-left">
-            <span className="footer-name">Tasavvuf Gori</span>
+            <span className="footer-name">Tasavvufhusen Gori</span>
             <span className="footer-location">Gujarat, India</span>
           </div>
           <div className="footer-links">
