@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import ParticleText from "./components/ui/ParticleText"
 import {
   siCss,
   siDocker,
@@ -37,16 +38,16 @@ const navItems = [
 ]
 
 const experiences = [
-  {
-    role: 'Full Stack Developer',
-    company: 'Restrosoft Solutions Private Limited',
-    tag: '1 May 2026 – 30 Oct 2026',
-    details: [
-      'Contributed to the full-stack engineering of eresto, an enterprise hospitality management and restaurant software platform, developing core features across frontend interfaces, backend architecture, and RESTful APIs.',
-      'Engineered and optimized backend services and API endpoints to handle core restaurant operations, order lifecycles, and data processing workflows.',
-      'Built responsive, high-performance user interfaces ensuring smooth operational workflows and an intuitive experience for restaurant management.',
-    ],
-  },
+  // {
+  //   role: 'Full Stack Developer',
+  //   company: 'Restrosoft Solutions Private Limited',
+  //   tag: '1 May 2026 – 30 Oct 2026',
+  //   details: [
+  //     'Contributed to the full-stack engineering of eresto, an enterprise hospitality management and restaurant software platform, developing core features across frontend interfaces, backend architecture, and RESTful APIs.',
+  //     'Engineered and optimized backend services and API endpoints to handle core restaurant operations, order lifecycles, and data processing workflows.',
+  //     'Built responsive, high-performance user interfaces ensuring smooth operational workflows and an intuitive experience for restaurant management.',
+  //   ],
+  // },
   {
     role: 'Head of Marketing & Advertisement',
     company: 'TechnoClub, SSEC',
@@ -67,7 +68,7 @@ const experiences = [
 
 const projects = [
   {
-    name: 'QuickMart — Hyperlocal Multi-Vendor Marketplace & Delivery Platform',
+    name: 'Vingo — Hyperlocal Multi-Vendor Marketplace & Delivery Platform',
     tech: 'MERN Stack, Socket.IO, MongoDB (GeoJSON/2dsphere), OSRM Routing',
     summary: 'A 4-role hyperlocal delivery platform with independent, synchronized order state machines governing vendor fulfillment and delivery logistics.',
     details: [
@@ -77,7 +78,7 @@ const projects = [
       'Secured delivery verification with auto-generated OTP (schema-level select: false, role-restricted projection) and integrated OSRM road routing for real-time distance/ETA calculation on live delivery tracking maps.',
       'Architected Socket.IO room-based isolation per order, ensuring only authorized customer/vendor/delivery-partner can access a given order\'s live location stream.',
     ],
-    demo: 'https://hybridecom.vercel.app/',
+    demo: 'https://vingo-beta-v1.vercel.app/',
     repo: 'https://github.com/tasavvuf/quickmart',
     featured: true,
   },
@@ -295,9 +296,36 @@ function App() {
 
       <main className="main-shell">
         <section id="home" className="hero-section">
-          <h1 className="hero-title">
+          {/* <h1 className="hero-title">
             Tasavvuf Gori
-          </h1>
+          </h1> */}
+          <div style={{ width: '100%', height: 360 }}>
+            {!showPreloader && (
+              <ParticleText
+                text="Tasavvvufhusen Gori"
+                particleSize={2.9}
+                density={4}
+                color="#000000"
+                highlightColor="#ff5a36"
+                highlightMode="motion"
+                shape="circle"
+                intro="gather"
+                scatter={190}
+                gatherDuration={1600}
+                stagger={420}
+                clickBurst
+                burstStrength={1}
+                pointerRepel={42}
+                repelRadius={120}
+                idleDrift={0.8}
+                trigger="mount"
+                fontSize="clamp(3.5rem, 13vw, 9rem)"
+                fontWeight={900}
+                fontFamily="inherit"
+                glow
+              />
+            )}
+          </div>
           <p className="hero-copy">
             IT Engineering student building functional, zero-to-one web applications with modern stacks.
           </p>
