@@ -25,6 +25,7 @@ import LogoLoop from './components/LogoLoop'
 import LineSidebar from './components/LineSidebar'
 import PillNav from './components/PillNav'
 import Preloader from './components/ui/preloader'
+import GradientASCII from './components/ui/GradientASCII'
 import profilePhoto from './assets/Monochrome Classroom Lecture Portrait.png'
 
 const navItems = [
@@ -254,14 +255,53 @@ function App() {
 
   return (
     <div className="site-frame">
+      {!showPreloader && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <GradientASCII
+            colors={['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8']}
+            shape="horizon"
+            characters=" =+xX0S8#@"
+            cellSize={18}
+            density={0.8}
+            glyphOpacity={0.85}
+            glow={0.2}
+            depthOfField={0}
+            flicker={0.2}
+            softness={0.5}
+            scale={1}
+            flow={0.5}
+            speed={1}
+            gradientOpacity={0.9}
+            grain={0.08}
+            variation={0}
+            mouseInteraction
+            scrambleRadius={0.1}
+            clickEffect="wave"
+            intro
+            lightMode={true}
+          />
+        </div>
+      )}
+
       {showPreloader && <Preloader onComplete={handlePreloaderComplete} />}
 
       <LineSidebar
         items={navItems.map((item) => item.label)}
         activeIndex={activeSection}
-        accentColor="rgb(54, 53, 55)"
-        textColor="#a0a0a7"
-        markerColor="#d4d4d8"
+        /* Backup old palette: accentColor="rgb(54, 53, 55)" textColor="#a0a0a7" markerColor="#d4d4d8" */
+        accentColor="#060d24"
+        textColor="#182b5c"
+        markerColor="#1e3fd8"
         markerLength={46}
         markerGap={8}
         maxShift={12}
@@ -283,10 +323,11 @@ function App() {
         activeHref={`#${navItems[activeSection]?.id || 'home'}`}
         className="custom-nav"
         ease="power2.easeOut"
-        baseColor="#000000"
-        pillColor="#ffffff"
-        hoveredPillTextColor="#ffffff"
-        pillTextColor="#000000"
+        /* Backup old palette: baseColor="#000000" pillColor="#ffffff" hoveredPillTextColor="#ffffff" pillTextColor="#000000" */
+        baseColor="#060d24"
+        pillColor="#f4f7ff"
+        hoveredPillTextColor="#f4f7ff"
+        pillTextColor="#060d24"
         initialLoadAnimation={false}
         onItemClick={(event, item) => {
           event.preventDefault()
@@ -305,8 +346,9 @@ function App() {
                 text="Tasavvvufhusen Gori"
                 particleSize={2.9}
                 density={4}
-                color="#000000"
-                highlightColor="#ff5a36"
+                /* Backup old palette: color="#000000" highlightColor="#ff5a36" */
+                color="#050b1c"
+                highlightColor="#1e3fd8"
                 highlightMode="motion"
                 shape="circle"
                 intro="gather"
@@ -360,8 +402,8 @@ function App() {
             gap={56}
             logoHeight={52}
             pauseOnHover
-            fadeOut
-            fadeOutColor="#fbfbfb"
+            /* Backup old opaque edge fade: fadeOut fadeOutColor="#fbfbfb" */
+            fadeOut={false}
             ariaLabel="Technology stack logos"
             className="tech-logo-loop"
           />
