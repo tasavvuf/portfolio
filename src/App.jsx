@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
-import ParticleText from "./components/ui/ParticleText"
+import { useCallback, useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import ParticleText from "./components/ui/ParticleText";
 import {
   siCss,
   siDocker,
@@ -20,22 +20,22 @@ import {
   siSocketdotio,
   siTailwindcss,
   siVite,
-} from 'simple-icons'
-import LogoLoop from './components/LogoLoop'
-import PillNav from './components/PillNav'
-import Preloader from './components/ui/preloader'
-import GradientASCII from './components/ui/GradientASCII'
-import profilePhoto from './assets/Monochrome Classroom Lecture Portrait.png'
+} from "simple-icons";
+import LogoLoop from "./components/LogoLoop";
+import { SquigglyUnderline } from "./components/ui/squiggly-underline";
+import Preloader from "./components/ui/preloader";
+import GradientASCII from "./components/ui/GradientASCII";
+import profilePhoto from "./assets/Monochrome Classroom Lecture Portrait.png";
 
 const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'github', label: 'GitHub' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'resume', label: 'Resume' },
-]
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "github", label: "GitHub" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "achievements", label: "Achievements" },
+  { id: "resume", label: "Resume" },
+];
 
 const experiences = [
   // {
@@ -49,117 +49,124 @@ const experiences = [
   //   ],
   // },
   {
-    role: 'Head of Marketing & Advertisement',
-    company: 'TechnoClub, SSEC',
+    role: "Head of Marketing & Advertisement",
+    company: "TechnoClub, SSEC",
     tag: null,
     details: [
-      'Core member and volunteer leading team outreach, event promotion, and digital media execution for campus-wide technical events.',
+      "Core member and volunteer leading team outreach, event promotion, and digital media execution for campus-wide technical events.",
     ],
   },
   {
-    role: 'Event Coordinator',
-    company: 'Python Project Showcase, SSEC',
+    role: "Event Coordinator",
+    company: "Python Project Showcase, SSEC",
     tag: null,
     details: [
-      'Coordinated event logistics, platform showcases, and project evaluations for student development teams.',
+      "Coordinated event logistics, platform showcases, and project evaluations for student development teams.",
     ],
   },
-]
+];
 
 const projects = [
   {
-    name: 'Vingo — Hyperlocal Multi-Vendor Marketplace & Delivery Platform',
-    tech: 'MERN Stack, Socket.IO, MongoDB (GeoJSON/2dsphere), OSRM Routing',
-    summary: 'A 4-role hyperlocal delivery platform with independent, synchronized order state machines governing vendor fulfillment and delivery logistics.',
+    name: "Vingo — Hyperlocal Multi-Vendor Marketplace & Delivery Platform",
+    tech: "MERN Stack, Socket.IO, MongoDB (GeoJSON/2dsphere), OSRM Routing",
+    summary:
+      "A 4-role hyperlocal delivery platform with independent, synchronized order state machines governing vendor fulfillment and delivery logistics.",
     details: [
-      'Built a 4-role hyperlocal delivery platform (customer, vendor, delivery partner, admin) with independent, synchronized order state machines governing vendor fulfillment and delivery logistics.',
-      'Designed MongoDB aggregation pipelines ($geoNear, $lookup, $match) for location-based store discovery and real-time product availability filtering.',
-      'Implemented atomic order claiming using findOneAndUpdate conditional locking to prevent race conditions when multiple delivery partners attempt to accept the same order simultaneously.',
-      'Secured delivery verification with auto-generated OTP (schema-level select: false, role-restricted projection) and integrated OSRM road routing for real-time distance/ETA calculation on live delivery tracking maps.',
-      'Architected Socket.IO room-based isolation per order, ensuring only authorized customer/vendor/delivery-partner can access a given order\'s live location stream.',
+      "Built a 4-role hyperlocal delivery platform (customer, vendor, delivery partner, admin) with independent, synchronized order state machines governing vendor fulfillment and delivery logistics.",
+      "Designed MongoDB aggregation pipelines ($geoNear, $lookup, $match) for location-based store discovery and real-time product availability filtering.",
+      "Implemented atomic order claiming using findOneAndUpdate conditional locking to prevent race conditions when multiple delivery partners attempt to accept the same order simultaneously.",
+      "Secured delivery verification with auto-generated OTP (schema-level select: false, role-restricted projection) and integrated OSRM road routing for real-time distance/ETA calculation on live delivery tracking maps.",
+      "Architected Socket.IO room-based isolation per order, ensuring only authorized customer/vendor/delivery-partner can access a given order's live location stream.",
     ],
-    demo: 'https://vingo-beta-v1.vercel.app/',
-    repo: 'https://github.com/tasavvuf/quickmart',
+    demo: "https://vingo-beta-v1.vercel.app/",
+    repo: "https://github.com/tasavvuf/quickmart",
     featured: true,
   },
   {
-    name: 'Multi-Vendor Ordering',
-    tech: 'React 19, TypeScript, Express, PostgreSQL, Tailwind CSS, Vite',
-    summary: 'A multi-vendor ordering prototype featuring a React storefront, Express REST API, and PostgreSQL persistence with multi-vendor checkout grouping, server-side price lookup, and transactional order creation.',
-    demo: 'https://multi-vendor-ordering.vercel.app/',
-    repo: 'https://github.com/tasavvuf/multi-vendor-ordering',
+    name: "Multi-Vendor Ordering",
+    tech: "React 19, TypeScript, Express, PostgreSQL, Tailwind CSS, Vite",
+    summary:
+      "A multi-vendor ordering prototype featuring a React storefront, Express REST API, and PostgreSQL persistence with multi-vendor checkout grouping, server-side price lookup, and transactional order creation.",
+    demo: "https://multi-vendor-ordering.vercel.app/",
+    repo: "https://github.com/tasavvuf/multi-vendor-ordering",
   },
   {
-    name: 'Real-Time Collaborative Whiteboard',
-    tech: 'React 19, Node.js, Express, Socket.IO, HTML5 Canvas API, MongoDB',
-    summary: 'A Figma/Excalidraw-inspired real-time canvas built without heavy third-party drawing libraries. Features live drawing synchronization, room-based collaboration, cursor presence, and stroke replay persistence.',
-    demo: 'https://real-time-collaborative-whiteboard-1.vercel.app',
-    repo: 'https://github.com/tasavvuf/Real-Time-Collaborative-Whiteboard',
+    name: "Real-Time Collaborative Whiteboard",
+    tech: "React 19, Node.js, Express, Socket.IO, HTML5 Canvas API, MongoDB",
+    summary:
+      "A Figma/Excalidraw-inspired real-time canvas built without heavy third-party drawing libraries. Features live drawing synchronization, room-based collaboration, cursor presence, and stroke replay persistence.",
+    demo: "https://real-time-collaborative-whiteboard-1.vercel.app",
+    repo: "https://github.com/tasavvuf/Real-Time-Collaborative-Whiteboard",
   },
   {
-    name: 'Nami',
-    tech: 'MERN Stack, Vite, Tailwind CSS, Vercel',
-    summary: 'A privacy-first, anonymous note-sharing platform featuring a custom glassmorphism aesthetic, emotion-based tag filtering, and account-free interaction flows.',
-    demo: 'https://nami777.vercel.app',
-    repo: 'https://github.com/tasavvuf/Nami',
+    name: "Nami",
+    tech: "MERN Stack, Vite, Tailwind CSS, Vercel",
+    summary:
+      "A privacy-first, anonymous note-sharing platform featuring a custom glassmorphism aesthetic, emotion-based tag filtering, and account-free interaction flows.",
+    demo: "https://nami777.vercel.app",
+    repo: "https://github.com/tasavvuf/Nami",
   },
   {
-    name: 'Real-Time Location Tracker',
-    tech: 'React 19, Node.js, Express, Socket.IO, Leaflet API',
-    summary: 'A full-stack web application that allows multiple concurrent users to share live GPS coordinates on an interactive map with automatic panning and user presence tracking.',
+    name: "Real-Time Location Tracker",
+    tech: "React 19, Node.js, Express, Socket.IO, Leaflet API",
+    summary:
+      "A full-stack web application that allows multiple concurrent users to share live GPS coordinates on an interactive map with automatic panning and user presence tracking.",
     demo: null,
-    repo: 'https://github.com/tasavvuf/Real-Time-Location-Tracker-with-Map',
+    repo: "https://github.com/tasavvuf/Real-Time-Location-Tracker-with-Map",
   },
   {
-    name: 'Gujarati AI Sales Agent Dashboard',
-    tech: 'Node.js, Express, Sarvam AI, Google Sheets API',
-    summary: 'A voice-driven conversational agent with real-time text-to-speech and speech-to-text integration, live microphone recording, barge-in audio handling, and automated CRM data syncing.',
+    name: "Gujarati AI Sales Agent Dashboard",
+    tech: "Node.js, Express, Sarvam AI, Google Sheets API",
+    summary:
+      "A voice-driven conversational agent with real-time text-to-speech and speech-to-text integration, live microphone recording, barge-in audio handling, and automated CRM data syncing.",
     demo: null,
-    repo: 'https://github.com/tasavvuf/Gujarati-AI-Sales-Agent-Dashboard-VaniSales-',
+    repo: "https://github.com/tasavvuf/Gujarati-AI-Sales-Agent-Dashboard-VaniSales-",
   },
-]
+];
 
 const achievements = [
   {
-    title: 'Winner (1st Place) — Future Innovators in Aerospace (FIA) Competition',
-    description: 'Earned first place for building MySpaceTracker: A Galaxy of Dreamers, demonstrating full-stack execution and platform architecture.',
+    title:
+      "Winner (1st Place) — Future Innovators in Aerospace (FIA) Competition",
+    description:
+      "Earned first place for building MySpaceTracker: A Galaxy of Dreamers, demonstrating full-stack execution and platform architecture.",
   },
   {
-    title: 'Participant & Developer — Bolt 30-Day International Vibecoding Hackathon',
-    description: 'Competed in a global hackathon with a $1M prize pool, prototyping and deploying Hirly (a swipe-first job matching platform).',
+    title:
+      "Participant & Developer — Bolt 30-Day International Vibecoding Hackathon",
+    description:
+      "Competed in a global hackathon with a $1M prize pool, prototyping and deploying Hirly (a swipe-first job matching platform).",
   },
   {
-    title: 'District Shortlist — CodeWave 1.0 Hackathon',
-    description: 'Selected among top competitors at the district level for rapid full-stack application development.',
+    title: "District Shortlist — CodeWave 1.0 Hackathon",
+    description:
+      "Selected among top competitors at the district level for rapid full-stack application development.",
   },
-]
+];
 
 const techStack = [
-  { label: 'HTML5', icon: siHtml5 },
-  { label: 'CSS3', icon: siCss },
-  { label: 'JavaScript', icon: siJavascript },
-  { label: 'React', icon: siReact },
-  { label: 'Next.js', icon: siNextdotjs },
-  { label: 'Node.js', icon: siNodedotjs },
-  { label: 'Express', icon: siExpress },
-  { label: 'MongoDB', icon: siMongodb },
-  { label: 'Socket.IO', icon: siSocketdotio },
-  { label: 'Firebase', icon: siFirebase },
-  { label: 'Docker', icon: siDocker },
-  { label: 'Git', icon: siGit },
-  { label: 'GitHub', icon: siGithub },
-  { label: 'Linux (Tux)', icon: siLinux },
-  { label: 'Vite', icon: siVite },
-  { label: 'Tailwind CSS', icon: siTailwindcss },
-  { label: 'PostgreSQL', icon: siPostgresql },
-]
+  { label: "HTML5", icon: siHtml5 },
+  { label: "CSS3", icon: siCss },
+  { label: "JavaScript", icon: siJavascript },
+  { label: "React", icon: siReact },
+  { label: "Next.js", icon: siNextdotjs },
+  { label: "Node.js", icon: siNodedotjs },
+  { label: "Express", icon: siExpress },
+  { label: "MongoDB", icon: siMongodb },
+  { label: "Socket.IO", icon: siSocketdotio },
+  { label: "Firebase", icon: siFirebase },
+  { label: "Docker", icon: siDocker },
+  { label: "Git", icon: siGit },
+  { label: "GitHub", icon: siGithub },
+  { label: "Linux (Tux)", icon: siLinux },
+  { label: "Vite", icon: siVite },
+  { label: "Tailwind CSS", icon: siTailwindcss },
+  { label: "PostgreSQL", icon: siPostgresql },
+];
 
 function SectionHeading({ children }) {
-  return (
-    <h2 className="section-heading">
-      {children}
-    </h2>
-  )
+  return <h2 className="section-heading">{children}</h2>;
 }
 
 function TechLogo({ icon, label }) {
@@ -169,16 +176,18 @@ function TechLogo({ icon, label }) {
         <path d={icon.path} fill="currentColor" />
       </svg>
     </span>
-  )
+  );
 }
 
 function App() {
-  const lenisRef = useRef(null)
-  const [activeSection, setActiveSection] = useState(0)
-  const [showPreloader, setShowPreloader] = useState(true)
+  const lenisRef = useRef(null);
+  const [activeSection, setActiveSection] = useState(0);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const lenis = new Lenis({
       duration: reduceMotion ? 0 : 1.65,
       easing: (t) => 1 - Math.pow(1 - t, 4),
@@ -188,69 +197,71 @@ function App() {
       syncTouch: true,
       syncTouchLerp: 0.08,
       lerp: 0.08,
-    })
-    lenisRef.current = lenis
+    });
+    lenisRef.current = lenis;
 
-    let rafId
+    let rafId;
     function raf(time) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     }
-    rafId = requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      cancelAnimationFrame(rafId)
-      lenis.destroy()
-      lenisRef.current = null
-    }
-  }, [])
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const sections = navItems
       .map((item) => document.getElementById(item.id))
-      .filter(Boolean)
+      .filter(Boolean);
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-        if (!visible) return
+        if (!visible) return;
 
-        const index = navItems.findIndex((item) => item.id === visible.target.id)
-        if (index !== -1) setActiveSection(index)
+        const index = navItems.findIndex(
+          (item) => item.id === visible.target.id,
+        );
+        if (index !== -1) setActiveSection(index);
       },
       {
         root: null,
-        rootMargin: '-15% 0px -65% 0px',
+        rootMargin: "-15% 0px -65% 0px",
         threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
       },
-    )
+    );
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollTo = (id) => {
-    const el = document.getElementById(id)
-    if (!el) return
+    const el = document.getElementById(id);
+    if (!el) return;
 
     if (lenisRef.current) {
       lenisRef.current.scrollTo(el, {
         offset: -88,
         duration: 1.45,
         easing: (t) => 1 - Math.pow(1 - t, 4),
-      })
-      return
+      });
+      return;
     }
 
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handlePreloaderComplete = useCallback(() => {
-    setShowPreloader(false)
-  }, [])
+    setShowPreloader(false);
+  }, []);
 
   return (
     <div className="site-frame">
@@ -258,16 +269,16 @@ function App() {
         <div
           aria-hidden="true"
           style={{
-            position: 'fixed',
+            position: "fixed",
             inset: 0,
-            width: '100%',
-            height: '100%',
+            width: "100%",
+            height: "100%",
             zIndex: 0,
-            pointerEvents: 'none',
+            pointerEvents: "none",
           }}
         >
           <GradientASCII
-            colors={['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8']}
+            colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
             shape="horizon"
             characters=" =+xX0S8#@"
             cellSize={18}
@@ -294,43 +305,32 @@ function App() {
 
       {showPreloader && <Preloader onComplete={handlePreloaderComplete} />}
 
-      <PillNav
-        logo="/favicon.svg"
-        logoAlt="Tasavvuf Gori logo"
-        logoHref="#home"
+      <SquigglyUnderline
         items={navItems.map((item) => ({
-          label: item.label,
+          name: item.label,
           href: `#${item.id}`,
         }))}
-        activeHref={`#${navItems[activeSection]?.id || 'home'}`}
-        className="custom-nav"
-        ease="power2.easeOut"
-        /* Backup old palette: baseColor="#000000" pillColor="#ffffff" hoveredPillTextColor="#ffffff" pillTextColor="#000000" */
-        baseColor="#060d24"
-        pillColor="#f4f7ff"
-        hoveredPillTextColor="#f4f7ff"
-        pillTextColor="#060d24"
-        initialLoadAnimation={false}
+        activeHref={`#${navItems[activeSection]?.id || "home"}`}
         onItemClick={(event, item) => {
-          event.preventDefault()
-          scrollTo(item.href.replace('#', ''))
+          event.preventDefault();
+          scrollTo(item.href.replace("#", ""));
         }}
       />
 
       <main className="main-shell">
         <section id="home" className="hero-section">
           {/* <h1 className="hero-title">
-            Tasavvuf Gori
-          </h1> */}
-          <div style={{ width: '100%', height: 360 }}>
+            Tasavvufhusen Gori          </h1> */}
+          <div style={{ width: "100%", height: 360 }}>
             {!showPreloader && (
               <ParticleText
                 text="Tasavvvufhusen Gori"
                 particleSize={2.9}
                 density={4}
-                /* Backup old palette: color="#000000" highlightColor="#ff5a36" */
-                color="#050b1c"
-                highlightColor="#1e3fd8"
+                color="#000000"
+                highlightColor="#ff5a36"
+                // color="#050b1c"
+                // highlightColor="#1e3fd8"
                 highlightMode="motion"
                 shape="circle"
                 intro="gather"
@@ -351,11 +351,15 @@ function App() {
             )}
           </div>
           <p className="hero-copy">
-            IT Engineering student building functional, zero-to-one web applications with modern stacks.
+            IT Engineering student building functional, zero-to-one web
+            applications with modern stacks.
           </p>
         </section>
 
-        <section className="profile-photo-section" aria-label="Tasavvuf Gori portrait">
+        <section
+          className="profile-photo-section"
+          aria-label="Tasavvuf Gori portrait"
+        >
           <img
             src={profilePhoto}
             alt="Stylized monochrome portrait of Tasavvuf Gori"
@@ -365,15 +369,29 @@ function App() {
           />
         </section>
 
-        <section id="about" className="content-section narrow-section about-section">
+        <section
+          id="about"
+          className="content-section narrow-section about-section"
+        >
           <SectionHeading>About</SectionHeading>
           <p className="lead-text">
-            I&apos;m an IT Engineering student at Shantilal Shah Engineering College with a focus on building functional, zero-to-one web applications. Rather than over-engineering simple problems, I leverage modern stacks like React, Node.js, Socket.IO, PostgreSQL, and MERN to ship fast, reliable software. Whether architecting real-time WebSocket systems or integrating voice AI models, I focus on shipping clean, high-velocity code that solves actual problems.
+            I&apos;m an IT Engineering student at Shantilal Shah Engineering
+            College with a focus on building functional, zero-to-one web
+            applications. Rather than over-engineering simple problems, I
+            leverage modern stacks like React, Node.js, Socket.IO, PostgreSQL,
+            and MERN to ship fast, reliable software. Whether architecting
+            real-time WebSocket systems or integrating voice AI models, I focus
+            on shipping clean, high-velocity code that solves actual problems.
           </p>
         </section>
 
-        <section className="tech-loop-section" aria-labelledby="tech-stack-title">
-          <h2 id="tech-stack-title" className="tech-loop-title">Tech Stack</h2>
+        <section
+          className="tech-loop-section"
+          aria-labelledby="tech-stack-title"
+        >
+          <h2 id="tech-stack-title" className="tech-loop-title">
+            Tech Stack
+          </h2>
           <LogoLoop
             logos={techStack.map((tech) => ({
               node: <TechLogo icon={tech.icon} label={tech.label} />,
@@ -403,12 +421,12 @@ function App() {
               src="https://ghchart.rshah.org/tasavvuf"
               alt="GitHub contribution chart"
               className="github-chart"
-              style={{ filter: 'grayscale(100%) contrast(1.15) brightness(1.05)' }}
+              style={{
+                filter: "grayscale(100%) contrast(1.15) brightness(1.05)",
+              }}
               loading="lazy"
             />
-            <p className="github-link">
-              github.com/tasavvuf
-            </p>
+            <p className="github-link">github.com/tasavvuf</p>
           </a>
         </section>
 
@@ -417,22 +435,16 @@ function App() {
           <div className="experience-list">
             {experiences.map((exp, i) => (
               <article key={i} className="experience-item">
-                <div className="experience-marker">
-                  {i + 1}
-                </div>
+                <div className="experience-marker">{i + 1}</div>
                 <div className="experience-body">
                   <div className="experience-header">
                     <h3>{exp.role}</h3>
-                    {exp.tag && (
-                      <span>{exp.tag}</span>
-                    )}
+                    {exp.tag && <span>{exp.tag}</span>}
                   </div>
                   <p className="company-name">{exp.company}</p>
                   <ul>
                     {exp.details.map((d, j) => (
-                      <li key={j}>
-                        {d}
-                      </li>
+                      <li key={j}>{d}</li>
                     ))}
                   </ul>
                 </div>
@@ -445,7 +457,10 @@ function App() {
           <SectionHeading>Projects</SectionHeading>
           <div className="project-grid">
             {projects.map((p, i) => (
-              <div key={i} className={`project-card ${p.featured ? 'featured' : ''}`}>
+              <div
+                key={i}
+                className={`project-card ${p.featured ? "featured" : ""}`}
+              >
                 <h3>{p.name}</h3>
                 <p className="project-tech">{p.tech}</p>
                 {p.details ? (
@@ -515,20 +530,26 @@ function App() {
             <span className="footer-location">Gujarat, India</span>
           </div>
           <div className="footer-links">
-            <a href="https://github.com/tasavvuf" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://github.com/tasavvuf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/tasavvuf-gori-b21a81278/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/tasavvuf-gori-b21a81278/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               LinkedIn
             </a>
-            <a href="mailto:tasavvufg@gmail.com">
-              Email
-            </a>
+            <a href="mailto:tasavvufg@gmail.com">Email</a>
           </div>
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
