@@ -505,7 +505,7 @@ function App() {
           <SectionHeading>Resume</SectionHeading>
           <div className="resume-embed">
             <iframe
-              src="https://drive.google.com/file/d/1rC4yQ-7KUk4ufGP-ojptoCyclQ4JadHc/preview"
+              src="https://drive.google.com/file/d/1slK7lphPk2GLfKIHHGzzzoffxG6gvyBB/preview"
               title="Tasavvuf Gori Resume"
               className="resume-frame"
               loading="lazy"
@@ -513,7 +513,7 @@ function App() {
           </div>
           <p className="resume-download">
             <a
-              href="https://drive.google.com/uc?export=download&id=1rC4yQ-7KUk4ufGP-ojptoCyclQ4JadHc"
+              href="https://drive.google.com/uc?export=download&id=1slK7lphPk2GLfKIHHGzzzoffxG6gvyBB"
               target="_blank"
               rel="noopener noreferrer"
             >
