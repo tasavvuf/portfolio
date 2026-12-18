@@ -38,16 +38,16 @@ const navItems = [
 ];
 
 const experiences = [
-  // {
-  //   role: 'Full Stack Developer',
-  //   company: 'Restrosoft Solutions Private Limited',
-  //   tag: '1 May 2026 – 30 Oct 2026',
-  //   details: [
-  //     'Contributed to the full-stack engineering of eresto, an enterprise hospitality management and restaurant software platform, developing core features across frontend interfaces, backend architecture, and RESTful APIs.',
-  //     'Engineered and optimized backend services and API endpoints to handle core restaurant operations, order lifecycles, and data processing workflows.',
-  //     'Built responsive, high-performance user interfaces ensuring smooth operational workflows and an intuitive experience for restaurant management.',
-  //   ],
-  // },
+  {
+    role: 'Full Stack Developer',
+    company: 'Restrosoft Solutions Private Limited',
+    tag: '1 May 2026 – 30 Oct 2026',
+    details: [
+      'Contributed to the full-stack engineering of eresto, an enterprise hospitality management and restaurant software platform, developing core features across frontend interfaces, backend architecture, and RESTful APIs.',
+      'Engineered and optimized backend services and API endpoints to handle core restaurant operations, order lifecycles, and data processing workflows.',
+      'Built responsive, high-performance user interfaces ensuring smooth operational workflows and an intuitive experience for restaurant management.',
+    ],
+  },
   {
     role: "Head of Marketing & Advertisement",
     company: "TechnoClub, SSEC",
